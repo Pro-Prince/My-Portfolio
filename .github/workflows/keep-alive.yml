@@ -2,7 +2,7 @@ name: Supabase Keep-Alive (All Projects)
 
 on:
   schedule:
-    - cron: '0 6 */3 * *'  # Every 3 days at 6:00 AM UTC
+    - cron: '0 6 * * *'  # Every day at 6:00 AM UTC
   workflow_dispatch:
 
 jobs:
@@ -11,35 +11,55 @@ jobs:
     steps:
       - name: Ping Portfolio Admin Panel
         run: |
-          curl -s -o /dev/null -w "Portfolio: %{http_code}\n" \
-            "${{ secrets.SUPABASE_URL }}/rest/v1/" \
+          NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          curl -s -o /dev/null -w "Portfolio: %{http_code}\n" -X PATCH \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/keepalive?id=eq.1" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: return=minimal" \
+            -d "{\"last_ping\": \"$NOW\"}"
 
       - name: Ping PDF Craft
         run: |
-          curl -s -o /dev/null -w "PDF Craft: %{http_code}\n" \
-            "${{ secrets.PDFCRAFT_URL }}/rest/v1/" \
+          NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          curl -s -o /dev/null -w "PDF Craft: %{http_code}\n" -X PATCH \
+            "${{ secrets.PDFCRAFT_URL }}/rest/v1/keepalive?id=eq.1" \
             -H "apikey: ${{ secrets.PDFCRAFT_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.PDFCRAFT_KEY }}"
+            -H "Authorization: Bearer ${{ secrets.PDFCRAFT_KEY }}" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: return=minimal" \
+            -d "{\"last_ping\": \"$NOW\"}"
 
       - name: Ping SoulSync Android
         run: |
-          curl -s -o /dev/null -w "SoulSync Android: %{http_code}\n" \
-            "${{ secrets.SOULSYNC_ANDROID_URL }}/rest/v1/" \
+          NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          curl -s -o /dev/null -w "SoulSync Android: %{http_code}\n" -X PATCH \
+            "${{ secrets.SOULSYNC_ANDROID_URL }}/rest/v1/keepalive?id=eq.1" \
             -H "apikey: ${{ secrets.SOULSYNC_ANDROID_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.SOULSYNC_ANDROID_KEY }}"
+            -H "Authorization: Bearer ${{ secrets.SOULSYNC_ANDROID_KEY }}" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: return=minimal" \
+            -d "{\"last_ping\": \"$NOW\"}"
 
       - name: Ping Lyra
         run: |
-          curl -s -o /dev/null -w "Lyra: %{http_code}\n" \
-            "${{ secrets.LYRA_URL }}/rest/v1/" \
+          NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          curl -s -o /dev/null -w "Lyra: %{http_code}\n" -X PATCH \
+            "${{ secrets.LYRA_URL }}/rest/v1/keepalive?id=eq.1" \
             -H "apikey: ${{ secrets.LYRA_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.LYRA_KEY }}"
+            -H "Authorization: Bearer ${{ secrets.LYRA_KEY }}" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: return=minimal" \
+            -d "{\"last_ping\": \"$NOW\"}"
 
       - name: Ping Indoor Digital Twin
         run: |
-          curl -s -o /dev/null -w "Digital Twin: %{http_code}\n" \
-          "${{ secrets.DIGITAL_TWIN_URL }}/storage/v1/bucket" \
-          -H "apikey: ${{ secrets.DIGITAL_TWIN_KEY }}" \
-          -H "Authorization: Bearer ${{ secrets.DIGITAL_TWIN_KEY }}"
+          NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          curl -s -o /dev/null -w "Digital Twin: %{http_code}\n" -X PATCH \
+            "${{ secrets.DIGITAL_TWIN_URL }}/rest/v1/keepalive?id=eq.1" \
+            -H "apikey: ${{ secrets.DIGITAL_TWIN_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.DIGITAL_TWIN_KEY }}" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: return=minimal" \
+            -d "{\"last_ping\": \"$NOW\"}"
